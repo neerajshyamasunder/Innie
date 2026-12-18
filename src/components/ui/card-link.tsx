@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-/** A whole-card link with a clear focus ring. Keeps the card the tap target. */
+/** A whole-card link with a clear focus ring. The card is the tap target. */
 export function CardLink({
   href,
   children,

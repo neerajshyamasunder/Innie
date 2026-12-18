@@ -1,29 +1,31 @@
 import type { Metadata } from "next";
-import { sampleEntries } from "@/lib/mock/data";
-import { PlaceholderPage } from "@/components/home/placeholder-page";
-import { Card } from "@/components/ui/card";
-import { MonoLabel } from "@/components/ui/mono-label";
+import { ArchiveVisit, SampleEntries } from "@/components/archive/archive-view";
+import { PageHeader } from "@/components/ui/page-header";
 
 export const metadata: Metadata = { title: "Archive" };
 
 export default function ArchivePage() {
   return (
-    <PlaceholderPage
-      index="Archive / 06"
-      title="Archive"
-      intro="Your private journal and reflection history. Entries stay yours, and you can delete any of them."
-    >
-      <ul className="space-y-3">
-        {sampleEntries.map((entry) => (
-          <li key={entry.id}>
-            <Card>
-              <MonoLabel>{entry.date}</MonoLabel>
-              <p className="mt-2 font-display text-lg font-medium">{entry.title}</p>
-              <p className="mt-1 text-sm text-ink-soft">{entry.excerpt}</p>
-            </Card>
-          </li>
-        ))}
-      </ul>
-    </PlaceholderPage>
+    <div className="pattern-dots min-h-dvh pb-12">
+      <main id="main" className="mx-auto max-w-3xl space-y-10 px-5 pt-10 sm:px-6 sm:pt-14">
+        <PageHeader
+          index="Archive / 06"
+          title="Archive"
+          intro="Sample reflections, and this visit's choices. This is not a journal, and nothing is kept after you leave."
+        />
+        <section aria-labelledby="visit-title" className="space-y-3">
+          <h2 id="visit-title" className="sr-only">
+            This visit
+          </h2>
+          <ArchiveVisit />
+        </section>
+        <section aria-labelledby="samples-title" className="space-y-3">
+          <h2 id="samples-title" className="font-display text-xl font-medium">
+            Sample reflections
+          </h2>
+          <SampleEntries />
+        </section>
+      </main>
+    </div>
   );
 }

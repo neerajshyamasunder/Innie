@@ -99,10 +99,6 @@ body {
   animation: companion-breathe 7s var(--ease-soft) infinite alternate;
 }
 
-.companion-flicker {
-  animation: companion-flicker 5s ease-in-out infinite alternate;
-}
-
 @keyframes companion-rotate {
   to {
     transform: rotate(360deg);
@@ -115,16 +111,6 @@ body {
   }
   to {
     transform: scale(1.04);
-  }
-}
-
-@keyframes companion-flicker {
-  0%,
-  60% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0.25;
   }
 }
 

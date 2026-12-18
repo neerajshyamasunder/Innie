@@ -1,60 +1,22 @@
-# Innie: project instructions
+# Innie — repository instructions
 
-Innie is a psychology-inspired self-discovery web app. It helps adults explore their emotions, behaviour, values and identity through guided journaling, visual association, emotional sorting, interactive stories, pattern recognition and an abstract companion.
+Read `docs/PRODUCT.md`, `docs/DESIGN.md`, and `docs/EXPERIENCE.md` before implementing. `docs/research.pdf` is the original discovery report; `docs/moodboard.png` is the original visual reference (it uses the former name Endo). **Innie** is the current working name. Current prototype scope takes precedence over production ideas in the research.
 
-Brand statement: **Human. Undefined.** Tagline: **A personal interface for self-discovery.**
+## Role and scope
+Act as a senior frontend engineer partnering with a senior UX designer. Build an exceptionally crafted, functional portfolio experiment for an AI Lab, not a production mental-health service. Prefer Next.js App Router, TypeScript, React, Tailwind CSS, Lucide icons, SVG and CSS motion. Deploy via GitHub and Vercel. No Supabase, authentication, external API, analytics, subscriptions or backend for the initial demo. Do not add dependencies without a concrete reason. Use compatible versions for the existing project; do not replace working configuration unnecessarily.
 
-Read `docs/PRODUCT.md` before product or UX decisions.
+## Non-negotiable rules
+- Use fictional sample content; prominently identify the experience as a portfolio prototype. No real sensitive entries should be solicited or stored. Use guided sample responses and in-memory UI state; reset on reload. Do not transmit reflections, write them to logs or persist them in browser storage.
+- The app is not therapy or an assessment. Never infer trauma, mental health conditions, personality types or unconscious truths from answers, imagery, skips, timing or behaviour. Suggested themes must be clearly fictional or user-selected, not algorithmically inferred.
+- Every exercise is optional, with a visible skip/exit. No streaks, scores for emotional health, disclosure rewards, creature deterioration or guilt. Companion changes must be optional, cosmetic and reversible.
+- Keep the brand original; do not reproduce Severance/Lumon artwork, screens, dialogue or logos. The working name is not trademark-cleared.
+- Prioritize keyboard navigation, semantic HTML, visible focus, readable contrast, screen-reader labels, reduced motion and responsive layouts. Use non-colour cues. Avoid interaction designs dependent on dragging, animation or sound.
 
-## Stack
+## Engineering workflow
+1. Inspect the repository and propose a brief implementation plan, route map and component structure before major work.
+2. Implement a small vertical slice with reusable tokens and components. Keep scope tight.
+3. Run lint, type checks, and production build using the project's configured commands. Test the complete flow and narrow/mobile and desktop layouts. Add targeted interaction tests where feasible.
+4. Summarize changed files, decisions, test results and any remaining limitations. Do not claim tests passed unless executed. Do not push or merge without authorization; use a feature branch and PR when the environment permits.
 
-- Next.js App Router (this version has breaking changes; read `node_modules/next/dist/docs/` before writing Next code)
-- React, TypeScript (strict), Tailwind CSS v4
-- Supabase for auth and database (`@supabase/ssr`)
-- Lucide icons, hand-written SVG and CSS animation
-- Deployed on Vercel. Mobile-first, installable PWA later.
-
-## Commands
-
-- `npm run dev`: local server
-- `npm run lint`, `npx tsc --noEmit`, `npm run build`: must all pass before a PR
-
-## Design system
-
-- All colours, fonts, radii and motion are tokens in `src/app/globals.css` (`@theme`). Never hard-code hex values in components. Use `bg-canvas`, `text-ink`, `text-ink-soft`, `border-line`, `bg-primary`, `font-display`, `font-mono`, etc.
-- Reusable primitives live in `src/components/ui/`. Prefer them over ad-hoc markup.
-- Palette: canvas #F7F8F5, surface #E4EBE6, muted #A9BDB2, primary #194D3B, ink #15201C, accent #B9D6E5.
-- Fonts: Space Grotesk (display), Inter (body), IBM Plex Mono (technical labels).
-- Thin borders, restrained radii (max 12px), no heavy shadows or gradients, no 3D, no dark cyberpunk look, no pastel wellness look.
-- Text contrast must meet WCAG AA. Use `ink-soft` for secondary text, never `muted` for text.
-- Every interactive element must be keyboard reachable with a visible focus ring (provided globally).
-- Animation is slow and calm. Respect `prefers-reduced-motion` (handled globally; keep new animations inside that rule).
-
-## Product rules (non-negotiable)
-
-- Innie is a self-reflection tool, not a therapist or diagnostic app.
-- Never diagnose, claim to uncover repressed memories, infer trauma from images, or assign fixed psychological identities.
-- Every exercise can be skipped without penalty. No streaks, guilt prompts, emotional health scores, or forced disclosure.
-- The companion never deteriorates from inactivity and never represents a mental-health score.
-- Atlas only shows patterns the user has explicitly confirmed.
-- Privacy and user control are mandatory: data export and deletion must be designed in before real data is stored.
-
-## Data and security
-
-- Use only fictional sample data in code, mocks, tests and screenshots.
-- Never commit `.env*` files or keys. `.env.example` is the only env file in git. Only publishable (anon) Supabase keys may reach the browser. Never add a service-role key to this repo.
-- Protect personal data with Supabase Row Level Security. Any table must have RLS enabled before it is used.
-- Server-only modules must import `server-only`.
-- Auth lives in `src/lib/supabase/` (browser client, server client, proxy session refresh). Keep the existing architecture: `src/proxy.ts` refreshes sessions, `/auth/callback` exchanges sign-in links, `/login` sends them.
-- The app runs without Supabase configured (for UI work on mock data). Keep that working.
-
-## Code conventions
-
-- Server Components by default. Add `"use client"` only where state or browser APIs are needed.
-- Path alias `@/` maps to `src/`.
-- Keep mock data in `src/lib/mock/`. Keep copy in plain, calm, non-clinical language.
-- Do not add AI analysis or complex database features unless the product brief asks for them.
-
-## Git
-
-- Work on feature branches and open a pull request for review. Do not merge your own PR.
+## First task
+Build the onboarding → visual association → guided sample reflection → suggested fictional theme → user-selected companion transformation journey, including a reset. Create the Self, Explore, Atlas and Archive navigation and populate them only with meaningful demo content. Use the product and design briefs for acceptance criteria. No live AI is required. Ask for feedback on the architecture and visual direction before expanding scope.

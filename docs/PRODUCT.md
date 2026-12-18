@@ -1,76 +1,35 @@
-# Innie: product requirements
+# Innie | Product brief
+**Human. Undefined.**  
+A personal interface for self-discovery.
 
-**Status:** Foundation (v0.1). Navigation, design system, companion and sign-in are in place. Exercises, journaling and pattern discovery are not built yet.
+Status: portfolio experiment / working name. Designer: Raksha Neeraj. The original research and mood board may refer to Endo; use Innie in all new interfaces.
 
-## Vision
+## Purpose
+An interactive, psychology-inspired self-discovery experience for adults who want to understand their feelings, values and recurring behaviours. Instead of staring at a blank journal or receiving a fixed personality label, people explore through visual association, emotional sorting, short narratives and guided reflection. They can connect their own observations into an editable Atlas and choose visual characteristics for a symbolic geometric companion.
 
-Innie is a psychology-inspired interactive self-discovery application. It helps adults explore emotions, behavioural patterns, values and identity.
+**Core question:** Can a low-pressure, multimodal reflection experience make self-exploration more approachable and meaningful than a blank journal?
 
-It combines:
+**Job to be done:** When I notice emotional or behavioural patterns I do not fully understand, help me explore them safely and connect them to my own observations, without telling me who I am.
 
-- Guided journaling
-- Visual association exercises
-- Emotional sorting
-- Interactive storytelling
-- Pattern recognition the person confirms themselves
-- An evolving abstract digital companion
+## Audience and opportunity
+Initial audience hypotheses: curious adult self-explorers and reluctant journalers; secondary audience: reflective users seeking structure. Do not target trauma treatment or acute distress. Desk research suggests difficulties starting, repetitive reflection, privacy concerns, guilt-based habit mechanics and trouble applying discoveries. These are qualitative signals, not validated prevalence or proof of demand.
 
-**Brand statement:** Human. Undefined.
-**Tagline:** A personal interface for self-discovery.
+## Evidence and differentiation
+Use affect labeling, CBT-style thought records, self-distancing and expressive writing as design inspiration. Visual association, Jungian archetypes and the symbolic companion are exploratory or metaphorical, not validated personality measures. See research.pdf for source links, competitor scan and safety discussion. The combined experience has not been clinically validated. The research report describes a larger product vision; the scope here is intentionally smaller.
 
-## Who it is for
+## Portfolio MVP
+A mobile-first, responsive, browser-based prototype with a complete guided journey. No signup. Clearly labeled fictional data. Visitors should be able to explore without submitting real personal reflections.
 
-Adults who want a calm, private space to reflect. They may be curious, not in crisis. The app should feel useful on a phone during a short break, and on a laptop during a longer session.
+- Self: animated lightweight geometric companion, welcome, start or resume demo, reset.
+- Explore: original abstract visual association exercise and emotion sorting; guided reflection using sample options; optional short sentence-completion/perspective examples if time permits.
+- Atlas: editable fictional theme examples, source sample entries, accept/reject/rename a proposed demo connection.
+- Archive: sample reflections and the current session's sample selections. No persistent private journal.
+- Companion: choose an optional visual modification; preview, apply or undo; no hierarchy of healthier forms.
 
-## Principles
+Out of scope: Supabase, real accounts, database, cloud storage, live AI, microphone/voice, passive sensing, health data, notifications, payments, production PWA, clinical crisis detection. Any real-data beta needs a separate privacy, security and clinician review.
 
-1. **Reflection, not diagnosis.** Innie never labels people, scores them or claims to reveal hidden truths.
-2. **User control.** Nothing becomes a "discovery" until the person confirms it. Every exercise is optional.
-3. **No pressure.** No streaks, no guilt, no health scores, no forced disclosure.
-4. **Privacy by design.** Personal data is protected by row-level security, can be exported, and can be deleted.
-5. **Calm technology.** Generous whitespace, restrained motion, accessible contrast and full keyboard support.
+## Success criteria
+A reviewer can complete the primary journey without instructions, understand its purpose, identify what is simulated, skip or exit freely, undo decisions and reset the demo. It works on mobile and desktop, keyboard and reduced motion. Visual craft and meaningful interactions outweigh feature count.
 
-## Navigation
-
-| Destination | Purpose | Status |
-| --- | --- | --- |
-| **Self** (`/`) | Home, greeting, today's optional prompt, companion, recent reflections | Built with sample data |
-| **Explore** (`/explore`) | Interactive psychological exercises, each skippable | Placeholder list |
-| **Atlas** (`/atlas`) | Patterns and discoveries the person has confirmed | Placeholder with sample data |
-| **Archive** (`/archive`) | Private journal and reflection history | Placeholder with sample data |
-
-On small screens the navigation is a bottom bar. On wider screens it becomes a top bar.
-
-## The companion
-
-An abstract, procedurally drawn entity made of dots, lines and circles.
-
-- It grows only when the person chooses to incorporate a quality or discovery.
-- It never shrinks, fades or "suffers" from inactivity.
-- It never represents mood, progress or mental health.
-- Its motion is slow and stops when reduced motion is requested.
-
-## Foundation scope (this release)
-
-- Design tokens and reusable UI components
-- Four navigation destinations
-- Mobile-first home screen on fictional sample data
-- Animated SVG companion
-- Supabase authentication preserved and wired for email sign-in (magic link)
-- PWA manifest and app icon
-
-## Out of scope (later)
-
-- AI analysis of any kind
-- Journal writing and storage
-- Exercise content and interactions
-- Atlas pattern discovery flow
-- Data export and account deletion (must ship before real personal data is stored)
-- Offline support and service worker
-
-## Success criteria for the foundation
-
-- Lint, type check and production build all pass.
-- Every destination is reachable by keyboard and screen reader.
-- The home screen works at 360px width and at desktop width.
-- No real personal data, secrets or environment files are in the repository.
+## Portfolio storytelling
+Question → research → hypothesis → interaction and system design → working prototype → AI-assisted implementation process → observed learnings and next steps. Do not invent user research, outcomes or metrics. Label untested hypotheses. Explain that AI assisted development, while in-app insights are simulated unless a future implementation explicitly changes that.

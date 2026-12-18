@@ -1,29 +1,20 @@
 import type { Metadata } from "next";
-import { samplePatterns } from "@/lib/mock/data";
-import { PlaceholderPage } from "@/components/home/placeholder-page";
-import { Card } from "@/components/ui/card";
-import { MonoLabel } from "@/components/ui/mono-label";
+import { AtlasView } from "@/components/atlas/atlas-view";
+import { PageHeader } from "@/components/ui/page-header";
 
 export const metadata: Metadata = { title: "Atlas" };
 
 export default function AtlasPage() {
   return (
-    <PlaceholderPage
-      index="Atlas / 05"
-      title="Atlas"
-      intro="Only patterns and discoveries you have confirmed appear here. Innie never adds to this list on its own."
-    >
-      <ul className="space-y-3">
-        {samplePatterns.map((pattern) => (
-          <li key={pattern.id}>
-            <Card>
-              <MonoLabel>Confirmed {pattern.confirmedOn}</MonoLabel>
-              <p className="mt-2 font-display text-lg font-medium">{pattern.title}</p>
-              <p className="mt-1 text-sm text-ink-soft">{pattern.note}</p>
-            </Card>
-          </li>
-        ))}
-      </ul>
-    </PlaceholderPage>
+    <div className="pattern-dots min-h-dvh pb-12">
+      <main id="main" className="mx-auto max-w-3xl space-y-8 px-5 pt-10 sm:px-6 sm:pt-14">
+        <PageHeader
+          index="Atlas / 05"
+          title="Atlas"
+          intro="A map of sample themes. Nothing appears here unless you choose it, and you can rename or remove any theme."
+        />
+        <AtlasView />
+      </main>
+    </div>
   );
 }

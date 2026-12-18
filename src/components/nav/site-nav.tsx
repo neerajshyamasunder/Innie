@@ -12,9 +12,6 @@ import { cn } from "@/lib/cn";
 export function SiteNav() {
   const pathname = usePathname();
 
-  // The sign-in screen stands alone, without app navigation.
-  if (pathname.startsWith("/login") || pathname.startsWith("/auth")) return null;
-
   return (
     <nav aria-label="Primary" className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-canvas/95 backdrop-blur sm:sticky sm:top-0 sm:border-b sm:border-t-0">
       <ul className="mx-auto grid max-w-3xl grid-cols-4 sm:flex sm:items-center sm:justify-between sm:px-6">

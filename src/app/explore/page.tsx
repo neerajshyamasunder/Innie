@@ -1,31 +1,20 @@
 import type { Metadata } from "next";
-import { exercises } from "@/lib/mock/data";
-import { PlaceholderPage } from "@/components/home/placeholder-page";
-import { CardLink } from "@/components/home/section-card-link";
-import { MonoLabel } from "@/components/ui/mono-label";
+import { ExploreList } from "@/components/explore/explore-list";
+import { PageHeader } from "@/components/ui/page-header";
 
 export const metadata: Metadata = { title: "Explore" };
 
 export default function ExplorePage() {
   return (
-    <PlaceholderPage
-      index="Explore / 04"
-      title="Explore"
-      intro="Short, optional exercises. Skip any of them, at any time, with no penalty."
-    >
-      <ul className="grid gap-3 sm:grid-cols-2">
-        {exercises.map((exercise) => (
-          <li key={exercise.id}>
-            <CardLink href="/explore">
-              <div className="flex items-center justify-between">
-                <MonoLabel>{exercise.minutes} min</MonoLabel>
-              </div>
-              <p className="mt-2 font-display text-lg font-medium">{exercise.title}</p>
-              <p className="mt-1 text-sm leading-relaxed text-ink-soft">{exercise.summary}</p>
-            </CardLink>
-          </li>
-        ))}
-      </ul>
-    </PlaceholderPage>
+    <div className="pattern-dots min-h-dvh pb-12">
+      <main id="main" className="mx-auto max-w-3xl space-y-8 px-5 pt-10 sm:px-6 sm:pt-14">
+        <PageHeader
+          index="Explore / 00"
+          title="Explore"
+          intro="Short, optional exercises. Skip any of them, at any time, with no penalty."
+        />
+        <ExploreList />
+      </main>
+    </div>
   );
 }
