@@ -4,30 +4,28 @@ import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MonoLabel } from "@/components/ui/mono-label";
 import { ResetDemo } from "@/components/demo/reset-demo";
-import { ASSOCIATION_FEELINGS, COMPANION_VARIANTS, labelFor, THEMES } from "@/lib/demo/content";
+import { COMPANION_VARIANTS, EXERCISES, labelFor } from "@/lib/demo/content";
 import { atlasThemes, useDemo } from "@/lib/demo/store";
 
+/** The same closing message at every depth. Nothing is counted as progress. */
 export function CloseSummary() {
   const { state } = useDemo();
-  const { exercises, association, reflection, companion } = state;
-  const statusText = (id: "association" | "sorting" | "reflection") => {
-    const s = exercises[id];
-    return s === "done" ? "Completed" : s === "skipped" ? "Skipped" : "Not started";
-  };
-  const themes = atlasThemes(state).map((t) => t.label);
+  const themes = atlasThemes(state).filter((t) => !t.example).map((t) => t.label);
+  const statusOf = (status: string | undefined) =>
+    status === "done" ? "Completed" : status === "skipped" ? "Skipped" : status === "in-progress" ? "Started" : "Not started";
 
   return (
     <div className="space-y-8">
       <p className="font-display text-2xl font-medium leading-snug">That&apos;s enough exploration for today.</p>
 
       <Card>
-        <MonoLabel>Your sample choices</MonoLabel>
+        <MonoLabel>This visit</MonoLabel>
         <dl className="mt-4 divide-y divide-line">
-          <Row label="Visual association" value={`${statusText("association")}${association.feelings.length ? `: ${association.feelings.map((f) => labelFor(ASSOCIATION_FEELINGS, f)).join(", ")}` : ""}`} />
-          <Row label="Emotional sorting" value={statusText("sorting")} />
-          <Row label="Guided reflection" value={`${statusText("reflection")}${reflection.decision === "accepted" ? `: ${THEMES[reflection.theme].label}` : ""}`} />
-          <Row label="Atlas" value={themes.length ? themes.join(", ") : "No themes"} />
-          <Row label="Companion style" value={labelFor(COMPANION_VARIANTS, companion.variant)} />
+          {EXERCISES.map((e) => (
+            <Row key={e.id} label={e.title} value={statusOf(state.flows[e.id]?.status)} />
+          ))}
+          <Row label="Themes you accepted" value={themes.length ? themes.join(", ") : "None"} />
+          <Row label="Companion style" value={labelFor(COMPANION_VARIANTS, state.companion.variant)} />
         </dl>
         <p className="mt-4 text-xs leading-relaxed text-ink-soft">Sample choices only. Nothing is saved after you leave.</p>
       </Card>
@@ -52,7 +50,7 @@ export function CloseSummary() {
 
 function Row({ label, value }: { label: string; value: string }) {
   return (
-    <div className="grid gap-1 py-3 sm:grid-cols-[12rem_1fr]">
+    <div className="grid gap-1 py-3 sm:grid-cols-[13rem_1fr]">
       <dt className="text-sm font-medium">{label}</dt>
       <dd className="text-sm text-ink-soft">{value}</dd>
     </div>

@@ -2,39 +2,52 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { HintCard } from "@/components/hints/hint-card";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MonoLabel } from "@/components/ui/mono-label";
+import { observationsFor } from "@/lib/demo/observations";
 import { atlasThemes, useDemo, type AtlasTheme } from "@/lib/demo/store";
 import { NodeMap } from "./node-map";
+import { ObservationCard } from "./observation-card";
 
 export function AtlasView() {
   const { state } = useDemo();
   const themes = atlasThemes(state);
-  const waiting = state.reflection.decision === null && state.reflection.explanation !== null;
+  const possible = observationsFor(state).filter((o) => o.status === "open" || o.status === "later");
+  const acceptedCount = state.atlas.accepted.length;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
+      {possible.length > 0 && <HintCard id="observation" />}
+
+      <section aria-labelledby="possible-title" className="space-y-4">
+        <h2 id="possible-title" className="font-display text-xl font-medium">
+          Possible connections
+        </h2>
+        {possible.length === 0 ? (
+          <p className="text-sm leading-relaxed text-ink-soft">
+            Possible connections appear here after a guided reflection. Nothing is suggested until you finish one, and
+            nothing is added unless you accept it.
+          </p>
+        ) : (
+          <div className="space-y-3">
+            {possible.map((obs) => (
+              <ObservationCard key={obs.id} obs={obs} />
+            ))}
+          </div>
+        )}
+      </section>
+
       <section aria-labelledby="map-title" className="space-y-4">
         <h2 id="map-title" className="sr-only">
           Map of themes
         </h2>
         <NodeMap themes={themes} />
-        <p className="text-center text-sm text-ink-soft">
-          The map shows the same {themes.length} sample {themes.length === 1 ? "theme" : "themes"} as the list
-          below.
-        </p>
+        <p className="text-center text-sm text-ink-soft">The map shows the same {themes.length} themes as the list below.</p>
       </section>
 
-      {waiting && (
-        <p className="rounded-md border border-line px-4 py-3 text-sm text-ink-soft">
-          A sample theme is waiting for your choice in{" "}
-          <Link href="/explore/reflection" className="font-medium text-primary underline-offset-4 hover:underline">
-            guided reflection
-          </Link>
-          .
-        </p>
-      )}
+      {acceptedCount > 0 && <HintCard id="accepted" />}
 
       <section aria-labelledby="list-title" className="space-y-3">
         <h2 id="list-title" className="font-display text-xl font-medium">
@@ -59,8 +72,7 @@ export function AtlasView() {
           </ol>
         )}
         <p className="text-xs leading-relaxed text-ink-soft">
-          Sample themes are fictional. They are not findings about you. You can rename or remove any of
-          them.
+          Themes are fictional or chosen by you. They are not findings about you. You can rename or remove any of them.
         </p>
       </section>
 
@@ -68,6 +80,9 @@ export function AtlasView() {
         <ButtonLink href="/close" variant="secondary">
           Finish this visit
         </ButtonLink>
+        <Link href="/archive" className="inline-flex h-11 items-center text-sm font-medium text-primary underline-offset-4 hover:underline">
+          See this visit in Archive
+        </Link>
       </div>
     </div>
   );
@@ -82,9 +97,7 @@ function ThemeRow({ theme, index }: { theme: AtlasTheme; index: number }) {
     <Card className="p-4 sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <MonoLabel>
-            {index} / Sample
-          </MonoLabel>
+          <MonoLabel>{index} / {theme.example ? "Example" : "Accepted by you"}</MonoLabel>
           <p className="mt-1 font-display text-lg font-medium">{theme.label}</p>
           <p className="mt-1 text-sm text-ink-soft">
             Source:{" "}
@@ -94,7 +107,7 @@ function ThemeRow({ theme, index }: { theme: AtlasTheme; index: number }) {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="secondary" className="h-9 px-3 text-sm" onClick={() => setEditing((v) => !v)} aria-expanded={editing}>
+          <Button variant="secondary" className="h-9 px-3 text-sm" aria-expanded={editing} onClick={() => setEditing((v) => !v)}>
             {editing ? "Close" : "Rename"}
           </Button>
           <Button variant="ghost" className="h-9 px-3 text-sm" onClick={() => dispatch({ type: "removeTheme", theme: theme.id })}>

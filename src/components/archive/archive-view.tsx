@@ -1,53 +1,55 @@
 "use client";
 
+import { HintCard } from "@/components/hints/hint-card";
 import { Card } from "@/components/ui/card";
 import { MonoLabel } from "@/components/ui/mono-label";
-import { ASSOCIATION_FEELINGS, COMPANION_VARIANTS, SAMPLE_ENTRIES, labelFor } from "@/lib/demo/content";
+import { COMPANION_VARIANTS, EXERCISES, INTENTS, SAMPLE_ENTRIES, SYMBOLS, labelFor } from "@/lib/demo/content";
+import { observationsFor } from "@/lib/demo/observations";
 import { useDemo } from "@/lib/demo/store";
 
 export function ArchiveVisit() {
   const { state } = useDemo();
-  const { association, sorting, reflection, companion } = state;
-  const placedCount = Object.values(sorting.placements).filter((c) => c && c !== "skip").length;
+  const intent = INTENTS.find((i) => i.id === state.intent);
+  const observations = observationsFor(state);
+  const statusOf = (status: string) =>
+    status === "done" ? "Completed" : status === "skipped" ? "Skipped" : status === "in-progress" ? "Started" : "Not started";
 
   const rows = [
+    { label: "What's on your mind", value: intent ? intent.label : "Not chosen" },
+    ...EXERCISES.map((e) => ({ label: e.title, value: statusOf(state.flows[e.id]?.status ?? "") })),
     {
-      label: "Visual association",
-      value: association.feelings.length
-        ? association.feelings.map((f) => labelFor(ASSOCIATION_FEELINGS, f)).join(", ")
-        : "Nothing chosen",
+      label: "Possible connections",
+      value: observations.length
+        ? observations
+            .map((o) => (o.status === "accepted" ? "accepted" : o.status === "rejected" ? "not kept" : o.status === "later" ? "kept for later" : "waiting"))
+            .join(", ")
+        : "None yet",
     },
-    { label: "Emotional sorting", value: placedCount ? `${placedCount} sample ${placedCount === 1 ? "word" : "words"} placed` : "Nothing placed" },
+    { label: "Companion style", value: labelFor(COMPANION_VARIANTS, state.companion.variant) },
     {
-      label: "Guided reflection",
-      value:
-        reflection.decision === "accepted"
-          ? "Theme accepted"
-          : reflection.decision === "declined"
-            ? "Theme declined"
-            : reflection.feeling
-              ? "Feeling explored"
-              : "Not started",
+      label: "Companion symbols",
+      value: state.companion.symbols.length ? state.companion.symbols.map((s) => labelFor(SYMBOLS, s)).join(", ") : "None",
     },
-    { label: "Companion style", value: labelFor(COMPANION_VARIANTS, companion.variant) },
   ];
 
   return (
-    <Card>
-      <MonoLabel>This visit</MonoLabel>
-      <dl className="mt-4 divide-y divide-line">
-        {rows.map((row) => (
-          <div key={row.label} className="grid gap-1 py-3 sm:grid-cols-[12rem_1fr]">
-            <dt className="text-sm font-medium">{row.label}</dt>
-            <dd className="text-sm text-ink-soft">{row.value}</dd>
-          </div>
-        ))}
-      </dl>
-      <p className="mt-4 text-xs leading-relaxed text-ink-soft">
-        Only your choices in this visit appear here. Nothing is saved after you leave, and a refresh clears
-        them.
-      </p>
-    </Card>
+    <div className="space-y-4">
+      <HintCard id="completed" />
+      <Card>
+        <MonoLabel>This visit</MonoLabel>
+        <dl className="mt-4 divide-y divide-line">
+          {rows.map((row) => (
+            <div key={row.label} className="grid gap-1 py-3 sm:grid-cols-[13rem_1fr]">
+              <dt className="text-sm font-medium">{row.label}</dt>
+              <dd className="text-sm text-ink-soft">{row.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-4 text-xs leading-relaxed text-ink-soft">
+          Only your choices in this visit appear here. Nothing is saved after you leave, and a refresh clears them.
+        </p>
+      </Card>
+    </div>
   );
 }
 

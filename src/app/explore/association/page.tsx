@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { AssociationExercise } from "@/components/exercises/association";
+import { FlowRunner } from "@/components/flow/flow-runner";
 
 export const metadata: Metadata = { title: "Association exercise" };
 
 export default function Page() {
-  return <AssociationExercise />;
+  return <FlowRunner exercise="association" />;
 }

@@ -1,7 +1,9 @@
 /**
- * Fictional sample content for the portfolio prototype. Nothing here describes
- * a real person, and nothing is derived from what a visitor does.
+ * Fictional, curated content for the portfolio prototype. Nothing here
+ * describes a real person, and nothing is derived from what a visitor does.
  */
+
+import type { Depth } from "@/lib/engine/flow";
 
 export const WORDS = [
   { id: "anger", label: "Anger" },
@@ -13,49 +15,48 @@ export const WORDS = [
   { id: "tenderness", label: "Tenderness" },
   { id: "uncertainty", label: "Uncertainty" },
 ] as const;
-export type WordId = (typeof WORDS)[number]["id"];
 
-export const SORT_CHOICES = [
-  { id: "easy", label: "Easy to express" },
-  { id: "difficult", label: "Difficult to express" },
-  { id: "depends", label: "Depends" },
-  { id: "skip", label: "Skip" },
-] as const;
-export type SortChoice = (typeof SORT_CHOICES)[number]["id"];
+export const DEPTHS: { id: Depth; label: string; time: string }[] = [
+  { id: "short", label: "Short", time: "About 2 minutes" },
+  { id: "medium", label: "Medium", time: "About 5 minutes" },
+  { id: "longer", label: "Longer", time: "About 8 minutes" },
+];
 
-export const ASSOCIATION_FEELINGS = [
-  { id: "possibility", label: "Possibility" },
-  { id: "comfort", label: "Comfort" },
-  { id: "uncertainty", label: "Uncertainty" },
-  { id: "curiosity", label: "Curiosity" },
-  { id: "something-else", label: "Something else" },
-  { id: "not-sure", label: "Not sure" },
-] as const;
-export type AssociationFeeling = (typeof ASSOCIATION_FEELINGS)[number]["id"];
+export type ExerciseId = "association" | "sorting" | "reflection";
 
-export const ASSOCIATION_DETAILS = [
-  { id: "shape", label: "The overall shape" },
-  { id: "space", label: "The empty space" },
-  { id: "contrast", label: "The contrast" },
-  { id: "movement", label: "The sense of movement" },
-  { id: "unsure", label: "Not sure" },
-] as const;
-export type AssociationDetail = (typeof ASSOCIATION_DETAILS)[number]["id"];
+export const EXERCISES: { id: ExerciseId; title: string; summary: string }[] = [
+  { id: "association", title: "Visual association", summary: "Notice what an abstract shape brings to mind. Or pick nothing." },
+  { id: "sorting", title: "Emotional sorting", summary: "Choose how easy each sample word is to put into words." },
+  { id: "reflection", title: "Guided reflection", summary: "Explore a fictional scenario and what might explain it." },
+];
 
-export const REFLECTION_FEELINGS = [
-  { id: "relieved", label: "Relieved to be useful" },
-  { id: "tired", label: "Tired, and wanting quiet" },
-  { id: "guilty", label: "A little guilty about wanting space" },
-  { id: "warm", label: "Warm toward the friend" },
-] as const;
-export type ReflectionFeeling = (typeof REFLECTION_FEELINGS)[number]["id"];
-
-export const EXPLANATIONS = [
-  { id: "both-needs", label: "Alex wanted to help and also needed rest." },
-  { id: "friendship", label: "Alex may have been worried about the friendship." },
-  { id: "other", label: "Something else, or not sure yet." },
-] as const;
-export type ExplanationId = (typeof EXPLANATIONS)[number]["id"];
+/** Plain-language intents, each mapped to one recommended exercise. */
+export const INTENTS: { id: string; label: string; exercise: ExerciseId; why: string }[] = [
+  {
+    id: "happened",
+    label: "Something happened",
+    exercise: "reflection",
+    why: "You want to look at something that happened, so this starts with a fictional scenario.",
+  },
+  {
+    id: "feeling",
+    label: "I'm feeling something",
+    exercise: "sorting",
+    why: "You want to name a feeling, so this starts with words. Guided reflection follows.",
+  },
+  {
+    id: "understand",
+    label: "I want to understand myself",
+    exercise: "association",
+    why: "You want to explore, so this starts with an image and a few options.",
+  },
+  {
+    id: "unsure",
+    label: "I don't really know",
+    exercise: "association",
+    why: "There is no wrong place to start. This one asks the least of you.",
+  },
+];
 
 export const SAMPLE_ENTRIES = [
   {
@@ -87,7 +88,7 @@ export const THEMES = {
 } as const satisfies Record<string, { label: string; source: SampleId }>;
 export type ThemeId = keyof typeof THEMES;
 
-/** Themes shown in Atlas from the start, as examples. */
+/** Example themes shown in Atlas from the start, labelled as samples. */
 export const EXAMPLE_THEME_IDS = ["creativity", "belonging", "boundaries"] as const;
 
 export const COMPANION_VARIANTS = [
@@ -97,12 +98,24 @@ export const COMPANION_VARIANTS = [
 ] as const;
 export type CompanionVariant = (typeof COMPANION_VARIANTS)[number]["id"];
 
-export const DEMO_NOTE =
-  "Portfolio prototype. Sample content only. Nothing is saved after you leave this visit.";
+export const SYMBOLS = [
+  { id: "open-space", label: "Open space", description: "A wider orbit ring." },
+  { id: "steady-core", label: "Steady core", description: "A larger core." },
+  { id: "layered-edge", label: "Layered edge", description: "An extra outline layer." },
+  { id: "scattered-light", label: "Scattered light", description: "More points in the field." },
+] as const;
+export type SymbolId = (typeof SYMBOLS)[number]["id"];
+export const MAX_SYMBOLS = 3;
 
-export function labelFor<T extends { id: string; label: string }>(
-  list: readonly T[],
-  id: string,
-): string {
+export const HINTS = {
+  observation: "Possible connections appear here. You decide what to keep.",
+  accepted: "Your companion can show this. It's optional.",
+  completed: "Archive keeps this visit's choices until you leave.",
+} as const;
+export type HintId = keyof typeof HINTS;
+
+export const DEMO_NOTE = "Portfolio prototype. Sample content only. Nothing is saved after you leave this visit.";
+
+export function labelFor<T extends { id: string; label: string }>(list: readonly T[], id: string): string {
   return list.find((item) => item.id === id)?.label ?? id;
 }

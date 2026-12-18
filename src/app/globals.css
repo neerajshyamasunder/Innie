@@ -114,6 +114,51 @@ body {
   }
 }
 
+/* Interaction events. Fill mode "both" keeps the end state, so reduced motion
+   (which shortens every animation to ~0ms) shows the change without movement. */
+.companion-nudge {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: companion-nudge 300ms var(--ease-soft) both;
+}
+
+.companion-draw {
+  stroke-dasharray: 1 1;
+  animation: companion-draw 600ms var(--ease-soft) both;
+}
+
+.companion-ring-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: companion-ring 900ms ease-out both;
+}
+
+.companion-fade-in {
+  animation: companion-fade 400ms ease-out both;
+}
+
+@keyframes companion-nudge {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+@keyframes companion-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes companion-ring {
+  0% { opacity: 0.2; transform: scale(0.96); }
+  50% { opacity: 0.8; transform: scale(1.02); }
+  100% { opacity: 0; transform: scale(1.06); }
+}
+
+@keyframes companion-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

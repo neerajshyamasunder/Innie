@@ -1,5 +1,6 @@
 import { cn } from "@/lib/cn";
-import type { CompanionVariant } from "@/lib/demo/content";
+import type { CompanionVariant, SymbolId } from "@/lib/demo/content";
+import type { CompanionEventType } from "@/lib/demo/store";
 
 const C = 100;
 
@@ -27,42 +28,16 @@ function Orbit({ rand }: { rand: Rand }) {
     <>
       <g className="companion-spin" aria-hidden="true">
         {radii.map((r, i) => (
-          <circle
-            key={r}
-            cx={C}
-            cy={C}
-            r={r}
-            fill="none"
-            strokeWidth={0.75}
-            strokeDasharray={i % 2 ? "2 4" : undefined}
-            opacity={0.9 - i * 0.12}
-            style={{ stroke: "var(--color-muted)" }}
-          />
+          <circle key={r} cx={C} cy={C} r={r} fill="none" strokeWidth={0.75} strokeDasharray={i % 2 ? "2 4" : undefined} opacity={0.9 - i * 0.12} style={{ stroke: "var(--color-muted)" }} />
         ))}
         {nodes.map((n) => {
           const next = nodes[(n.i + 3) % nodes.length];
-          return (
-            <line
-              key={`l${n.i}`}
-              x1={n.x}
-              y1={n.y}
-              x2={next.x}
-              y2={next.y}
-              strokeWidth={0.75}
-              style={{ stroke: "var(--color-line)" }}
-            />
-          );
+          return <line key={`l${n.i}`} x1={n.x} y1={n.y} x2={next.x} y2={next.y} strokeWidth={0.75} style={{ stroke: "var(--color-line)" }} />;
         })}
       </g>
       <g className="companion-spin-reverse" aria-hidden="true">
         {nodes.map((n) => (
-          <circle
-            key={`n${n.i}`}
-            cx={n.x}
-            cy={n.y}
-            r={n.big ? 2.6 : 1.6}
-            style={{ fill: n.i % 4 === 0 ? "var(--color-accent)" : "var(--color-primary)" }}
-          />
+          <circle key={`n${n.i}`} cx={n.x} cy={n.y} r={n.big ? 2.6 : 1.6} style={{ fill: n.i % 4 === 0 ? "var(--color-accent)" : "var(--color-primary)" }} />
         ))}
       </g>
     </>
@@ -97,14 +72,7 @@ function Contour({ rand }: { rand: Rand }) {
   return (
     <g className="companion-spin" aria-hidden="true">
       {layers.map((d, k) => (
-        <path
-          key={d}
-          d={d}
-          fill="none"
-          strokeWidth={k === 0 ? 1 : 0.75}
-          opacity={1 - k * 0.15}
-          style={{ stroke: k % 2 ? "var(--color-muted)" : "var(--color-primary)" }}
-        />
+        <path key={d} d={d} fill="none" strokeWidth={k === 0 ? 1 : 0.75} opacity={1 - k * 0.15} style={{ stroke: k % 2 ? "var(--color-muted)" : "var(--color-primary)" }} />
       ))}
     </g>
   );
@@ -116,38 +84,67 @@ function DotField({ rand }: { rand: Rand }) {
     const count = 8 + ri * 6;
     return Array.from({ length: count }, (_, i) => {
       const a = (i / count) * Math.PI * 2 + ri * 0.2;
-      return {
-        key: `${ri}-${i}`,
-        x: C + Math.cos(a) * r,
-        y: C + Math.sin(a) * r,
-        s: 0.9 + rand() * 1.4,
-        accent: rand() > 0.85,
-      };
+      return { key: `${ri}-${i}`, x: C + Math.cos(a) * r, y: C + Math.sin(a) * r, s: 0.9 + rand() * 1.4, accent: rand() > 0.85 };
     });
   });
   return (
     <g className="companion-spin-reverse" aria-hidden="true">
       {dots.map((d) => (
-        <circle
-          key={d.key}
-          cx={d.x}
-          cy={d.y}
-          r={d.s}
-          opacity={0.85}
-          style={{ fill: d.accent ? "var(--color-accent)" : "var(--color-primary)" }}
-        />
+        <circle key={d.key} cx={d.x} cy={d.y} r={d.s} opacity={0.85} style={{ fill: d.accent ? "var(--color-accent)" : "var(--color-primary)" }} />
       ))}
     </g>
   );
 }
 
+/** Symbols the visitor chose. Each is a fixed, cosmetic element; none carries meaning beyond its name. */
+function Symbol({ id }: { id: SymbolId }) {
+  if (id === "open-space") {
+    return <circle cx={C} cy={C} r={94} fill="none" strokeWidth={0.75} strokeDasharray="1 5" style={{ stroke: "var(--color-primary)" }} />;
+  }
+  if (id === "steady-core") {
+    return <circle cx={C} cy={C} r={17} fill="none" strokeWidth={0.75} strokeDasharray="3 3" style={{ stroke: "var(--color-primary)" }} />;
+  }
+  if (id === "layered-edge") {
+    const pts = Array.from({ length: 8 }, (_, i) => {
+      const a = (i / 8) * Math.PI * 2;
+      const r = 88 + (i % 2 ? 5 : -3);
+      return [C + Math.cos(a) * r, C + Math.sin(a) * r];
+    });
+    return <path d={smoothClosed(pts)} fill="none" strokeWidth={0.75} style={{ stroke: "var(--color-muted)" }} />;
+  }
+  return (
+    <g>
+      {Array.from({ length: 24 }, (_, i) => {
+        const a = (i / 24) * Math.PI * 2;
+        return <circle key={i} cx={C + Math.cos(a) * 92} cy={C + Math.sin(a) * 92} r={1} style={{ fill: "var(--color-accent)" }} />;
+      })}
+    </g>
+  );
+}
+
+/** Interaction events: the companion reacts to what happened, never to inferred states. */
+function EventLayer({ type, count }: { type: CompanionEventType; count: number }) {
+  if (type === "accepted") {
+    return (
+      <line key={`e${count}`} x1={C} y1={C} x2={C + 66 * Math.cos(-0.6)} y2={C + 66 * Math.sin(-0.6)} pathLength={1} strokeWidth={1} className="companion-draw" style={{ stroke: "var(--color-primary)" }} aria-hidden="true" />
+    );
+  }
+  if (type === "completed") {
+    return <circle key={`e${count}`} cx={C} cy={C} r={84} fill="none" strokeWidth={1} className="companion-ring-pulse" style={{ stroke: "var(--color-primary)" }} aria-hidden="true" />;
+  }
+  return null;
+}
+
 /**
- * The companion: an abstract SVG built only from circles, rings, outlines and
- * points. The variant is a cosmetic choice. Nothing in it shows mood, progress
- * or health, and nothing about it changes when the visitor is inactive.
+ * The companion: an abstract SVG built only from circles, rings, outlines and points.
+ * The style is a cosmetic choice and the symbols are the ones the visitor picked.
+ * Events animate briefly when something happens. Nothing shrinks, fades or dims
+ * from inactivity, and nothing shows mood, progress or health.
  */
 export function Companion({
   variant,
+  symbols = [],
+  event,
   seed = 1,
   size = 240,
   showCore = true,
@@ -155,6 +152,8 @@ export function Companion({
   className,
 }: {
   variant: CompanionVariant;
+  symbols?: SymbolId[];
+  event?: { type: CompanionEventType; count: number };
   seed?: number;
   size?: number;
   showCore?: boolean;
@@ -162,24 +161,26 @@ export function Companion({
   className?: string;
 }) {
   const rand = rng(seed * 97 + variant.length);
+  const nudge = event?.type === "choice";
   return (
-    <svg
-      role="img"
-      aria-label={label}
-      viewBox="0 0 200 200"
-      width={size}
-      height={size}
-      className={cn("h-auto max-w-full", className)}
-    >
-      {variant === "orbit" && <Orbit rand={rand} />}
-      {variant === "contour" && <Contour rand={rand} />}
-      {variant === "dots" && <DotField rand={rand} />}
-      {showCore && (
-        <g className="companion-breathe" aria-hidden="true">
-          <circle cx={C} cy={C} r={10} strokeWidth={1} style={{ fill: "var(--color-surface)", stroke: "var(--color-primary)" }} />
-          <circle cx={C} cy={C} r={3} style={{ fill: "var(--color-primary)" }} />
-        </g>
-      )}
+    <svg role="img" aria-label={label} viewBox="0 0 200 200" width={size} height={size} className={cn("h-auto max-w-full", className)}>
+      <g key={nudge ? `nudge-${event?.count}` : "still"} className={nudge ? "companion-nudge" : undefined}>
+        {variant === "orbit" && <Orbit rand={rand} />}
+        {variant === "contour" && <Contour rand={rand} />}
+        {variant === "dots" && <DotField rand={rand} />}
+        {symbols.map((s) => (
+          <g key={s} className="companion-fade-in" aria-hidden="true">
+            <Symbol id={s} />
+          </g>
+        ))}
+        {showCore && (
+          <g className="companion-breathe" aria-hidden="true">
+            <circle cx={C} cy={C} r={10} strokeWidth={1} style={{ fill: "var(--color-surface)", stroke: "var(--color-primary)" }} />
+            <circle cx={C} cy={C} r={3} style={{ fill: "var(--color-primary)" }} />
+          </g>
+        )}
+      </g>
+      {event && <EventLayer type={event.type} count={event.count} />}
     </svg>
   );
 }

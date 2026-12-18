@@ -11,7 +11,7 @@ export default function ExplorePage() {
         <PageHeader
           index="Explore / 00"
           title="Explore"
-          intro="Short, optional exercises. Skip any of them, at any time, with no penalty."
+          intro="Choose any exercise. Every one is optional, and you can leave at any step."
         />
         <ExploreList />
       </main>
