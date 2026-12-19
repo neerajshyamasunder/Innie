@@ -19,7 +19,7 @@ export function SiteNav() {
   return (
     <nav
       aria-label="Main"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-canvas/95 backdrop-blur sm:sticky sm:top-0 sm:border-b sm:border-t-0"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-canvas/95 backdrop-blur sm:sticky sm:top-0 sm:bottom-auto sm:border-b sm:border-t-0"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       <ul className="mx-auto grid max-w-3xl grid-cols-4 sm:flex sm:items-stretch sm:justify-center sm:gap-2 sm:px-6">

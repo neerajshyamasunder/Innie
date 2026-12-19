@@ -36,8 +36,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <DemoProvider>
           <DemoBanner />
-          {children}
           <SiteNav />
+          {children}
         </DemoProvider>
       </body>
     </html>
