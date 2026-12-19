@@ -4,6 +4,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MonoLabel } from "@/components/ui/mono-label";
 import { ResetDemo } from "@/components/demo/reset-demo";
+import { CloseGlyph } from "@/components/illustrations";
 import { COMPANION_VARIANTS, EXERCISES, labelFor } from "@/lib/demo/content";
 import { atlasThemes, useDemo } from "@/lib/demo/store";
 
@@ -16,7 +17,10 @@ export function CloseSummary() {
 
   return (
     <div className="space-y-8">
-      <p className="font-display text-2xl font-medium leading-snug">That&apos;s enough exploration for today.</p>
+      <div className="flex items-center gap-5">
+        <CloseGlyph className="size-16 shrink-0" />
+        <p className="font-display text-2xl font-medium leading-snug">That&apos;s enough exploration for today.</p>
+      </div>
 
       <Card>
         <MonoLabel>This visit</MonoLabel>

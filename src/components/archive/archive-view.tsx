@@ -1,6 +1,7 @@
 "use client";
 
 import { HintCard } from "@/components/hints/hint-card";
+import { ArchiveEmpty } from "@/components/illustrations";
 import { Card } from "@/components/ui/card";
 import { MonoLabel } from "@/components/ui/mono-label";
 import { COMPANION_VARIANTS, EXERCISES, INTENTS, SAMPLE_ENTRIES, SYMBOLS, labelFor } from "@/lib/demo/content";
@@ -31,6 +32,18 @@ export function ArchiveVisit() {
       value: state.companion.symbols.length ? state.companion.symbols.map((s) => labelFor(SYMBOLS, s)).join(", ") : "None",
     },
   ];
+
+  const nothingYet = !state.intent && Object.keys(state.flows).length === 0 && state.companion.event.count === 0;
+  if (nothingYet) {
+    return (
+      <div className="flex flex-col items-center gap-4 rounded-lg border border-dashed border-line px-5 py-10 text-center">
+        <ArchiveEmpty className="size-32" />
+        <p className="max-w-xs text-sm leading-relaxed text-ink-soft">
+          Nothing from this visit yet. Choose something on Home to begin, and it will appear here until you leave.
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-4">

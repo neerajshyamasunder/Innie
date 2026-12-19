@@ -3,6 +3,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MonoLabel } from "@/components/ui/mono-label";
 import { PageHeader } from "@/components/ui/page-header";
+import { HorizonBand } from "@/components/illustrations";
 
 export const metadata: Metadata = { title: "Support" };
 
@@ -15,6 +16,8 @@ export default function SupportPage() {
           title="If you need support"
           intro="Innie is a portfolio prototype. It is not therapy, it does not detect crises, and it cannot check on you."
         />
+
+        <HorizonBand />
 
         <Card className="space-y-4">
           <MonoLabel>Canada</MonoLabel>

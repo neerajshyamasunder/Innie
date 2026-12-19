@@ -10,6 +10,7 @@ import { OptionButton } from "@/components/ui/option-button";
 import { DEPTHS, EXERCISES, WORDS, type ExerciseId } from "@/lib/demo/content";
 import { FLOWS } from "@/lib/demo/flows";
 import { observationsFor } from "@/lib/demo/observations";
+import { ExerciseGlyph } from "@/components/illustrations";
 import { useDemo } from "@/lib/demo/store";
 import { resolve, startOf, targetFor, type Node } from "@/lib/engine/flow";
 
@@ -78,7 +79,10 @@ export function FlowRunner({ exercise }: { exercise: ExerciseId }) {
         </div>
 
         <main id="main" className="mt-8 space-y-8">
-          <h1 className="font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">{title}</h1>
+          <div className="flex items-center gap-5">
+            <ExerciseGlyph id={exercise} className="size-20 shrink-0 sm:size-24" />
+            <h1 className="font-display text-3xl font-medium leading-tight tracking-tight sm:text-4xl">{title}</h1>
+          </div>
 
           {finished ? (
             <Finished exercise={exercise} />

@@ -3,6 +3,7 @@ import { IntentPicker } from "@/components/demo/intent-picker";
 import { LiveCompanion } from "@/components/demo/live-companion";
 import { ResetDemo } from "@/components/demo/reset-demo";
 import { MonoLabel } from "@/components/ui/mono-label";
+import { HorizonBand } from "@/components/illustrations";
 import Link from "next/link";
 
 export const metadata: Metadata = { title: "Home" };
@@ -26,6 +27,8 @@ export default function SelfPage() {
             <LiveCompanion size={200} />
           </div>
         </section>
+
+        <HorizonBand />
 
         <IntentPicker />
 

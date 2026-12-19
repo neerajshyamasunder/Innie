@@ -5,6 +5,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { OptionButton } from "@/components/ui/option-button";
 import { DEPTHS, EXERCISES, INTENTS } from "@/lib/demo/content";
+import { IntentGlyph, type IntentGlyphId } from "@/components/illustrations";
 import { useDemo } from "@/lib/demo/store";
 
 /**
@@ -25,7 +26,10 @@ export function IntentPicker() {
         <div className="grid gap-2 sm:grid-cols-2">
           {INTENTS.map((i) => (
             <OptionButton key={i.id} pressed={state.intent === i.id} onClick={() => dispatch({ type: "setIntent", intent: i.id })}>
-              {i.label}
+              <span className="flex items-center gap-3">
+                <IntentGlyph id={i.id as IntentGlyphId} className="size-14" />
+                <span>{i.label}</span>
+              </span>
             </OptionButton>
           ))}
         </div>

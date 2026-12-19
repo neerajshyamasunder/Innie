@@ -9,6 +9,7 @@ import { MonoLabel } from "@/components/ui/mono-label";
 import { observationsFor } from "@/lib/demo/observations";
 import { atlasThemes, useDemo, type AtlasTheme } from "@/lib/demo/store";
 import { NodeMap } from "./node-map";
+import { NetworkEmpty } from "@/components/illustrations";
 import { ObservationCard } from "./observation-card";
 
 export function AtlasView() {
@@ -26,10 +27,13 @@ export function AtlasView() {
           Possible connections
         </h2>
         {possible.length === 0 ? (
-          <p className="text-sm leading-relaxed text-ink-soft">
-            Possible connections appear here after a guided reflection. Nothing is suggested until you finish one, and
-            nothing is added unless you accept it.
-          </p>
+          <div className="flex flex-col items-center gap-4 rounded-lg border border-dashed border-line px-5 py-8 text-center sm:flex-row sm:text-left">
+            <NetworkEmpty className="size-32 shrink-0" />
+            <p className="text-sm leading-relaxed text-ink-soft">
+              Possible connections appear here after a guided reflection. Nothing is suggested until you finish one, and
+              nothing is added unless you accept it.
+            </p>
+          </div>
         ) : (
           <div className="space-y-3">
             {possible.map((obs) => (
