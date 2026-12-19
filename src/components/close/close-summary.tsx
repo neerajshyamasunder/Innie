@@ -32,7 +32,7 @@ export function CloseSummary() {
 
       <nav aria-label="Next steps" className="grid gap-3 sm:grid-cols-2">
         <ButtonLink href="/" variant="secondary" className="w-full">
-          Return to Self
+          Back to Home
         </ButtonLink>
         <ButtonLink href="/atlas" variant="secondary" className="w-full">
           View Atlas

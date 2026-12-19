@@ -151,7 +151,7 @@ export function FlowRunner({ exercise }: { exercise: ExerciseId }) {
               </Button>
             </div>
             <Link href="/" className="rounded-xs text-sm font-medium text-ink-soft underline-offset-4 hover:text-ink hover:underline">
-              Exit to Self
+              Exit to Home
             </Link>
           </nav>
         )}
@@ -224,7 +224,7 @@ function Finished({ exercise }: { exercise: ExerciseId }) {
           </ButtonLink>
         )}
         <ButtonLink href="/" variant="secondary">
-          Return to Self
+          Back to Home
         </ButtonLink>
         <ButtonLink href="/explore" variant="ghost">
           Explore another exercise

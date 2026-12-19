@@ -7,7 +7,7 @@ export function DemoBanner() {
   return (
     <header className="border-b border-line">
       <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-4 sm:px-6">
-        <Link href="/" aria-label="Innie, go to Self" className="rounded-xs">
+        <Link href="/" aria-label="Innie, go to Home" className="rounded-xs">
           <Wordmark />
         </Link>
         <p className="font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-ink-soft">

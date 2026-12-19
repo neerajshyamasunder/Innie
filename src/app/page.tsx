@@ -5,7 +5,7 @@ import { ResetDemo } from "@/components/demo/reset-demo";
 import { MonoLabel } from "@/components/ui/mono-label";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "Self" };
+export const metadata: Metadata = { title: "Home" };
 
 export default function SelfPage() {
   return (
@@ -13,7 +13,7 @@ export default function SelfPage() {
       <main id="main" className="mx-auto max-w-3xl space-y-12 px-5 pt-8 sm:px-6 sm:pt-14">
         <section aria-labelledby="welcome-title" className="grid items-center gap-8 sm:grid-cols-[1fr_auto]">
           <div className="space-y-4">
-            <MonoLabel>Self / 01</MonoLabel>
+            <MonoLabel>Home / 01</MonoLabel>
             <h1 id="welcome-title" className="font-display text-4xl font-medium leading-tight tracking-tight sm:text-5xl">
               Hello, human.
             </h1>

@@ -39,7 +39,7 @@ export default function SupportPage() {
         </p>
 
         <div className="flex flex-wrap gap-3">
-          <ButtonLink href="/">Return to Self</ButtonLink>
+          <ButtonLink href="/">Back to Home</ButtonLink>
         </div>
       </main>
     </div>
